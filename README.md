@@ -1,16 +1,19 @@
-# 02 – Active Directory & Group Policy
+<p align="center"><img src="assets/banner.svg" alt="Active Directory &amp; Group Policy" width="100%"></p>
 
-> 🇩🇪 **Kurzfassung:** Aufbau einer sauberen AD-Struktur für die fiktive *NordLicht Handel GmbH*: OU-Design nach Standort/Abteilung, Berechtigungen nach dem **AGDLP-Prinzip**, Dateifreigaben mit NTFS-Rechten und 8 dokumentierte Gruppenrichtlinien (Kennwortrichtlinie, Laufwerkszuordnung, Bildschirmsperre, USB-Sperre u. a.). Alles per PowerShell reproduzierbar.
+<p align="center"><a href="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Active_Directory-0A4D8C?style=flat-square&logo=microsoft&logoColor=white" alt="Active Directory"> <img src="https://img.shields.io/badge/Group_Policy-0A4D8C?style=flat-square" alt="Group Policy"> <img src="https://img.shields.io/badge/Windows_Server_2022-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows Server 2022"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
+
+> [!NOTE]
+> **Kurzfassung (DE):** Aufbau einer sauberen AD-Struktur für die fiktive *NordLicht Handel GmbH*: OU-Design nach Standort/Abteilung, Berechtigungen nach dem **AGDLP-Prinzip**, Dateifreigaben mit NTFS-Rechten und 8 dokumentierte Gruppenrichtlinien (Kennwortrichtlinie, Laufwerkszuordnung, Bildschirmsperre, USB-Sperre u. a.). Alles per PowerShell reproduzierbar.
 
 Builds on [01 – Homelab Build](https://github.com/BigDougCed/01-homelab-build) (domain `corp.nordlicht.internal`).
 
-## 🎯 Goals
+## Goals
 - An OU structure that makes delegation and Group Policy easy
 - Access to file shares managed **only through groups** (AGDLP), never by assigning rights to individual users
 - Security and usability settings rolled out centrally with GPOs
 - Everything scripted and documented, so it can be rebuilt or audited
 
-## 🗂️ OU design
+## OU design
 ```
 corp.nordlicht.internal
 └── NordLicht
@@ -32,7 +35,7 @@ corp.nordlicht.internal
 ```
 Why: GPOs are linked to OUs, so **users and computers are separated** (user settings vs. computer settings), and *Disabled* keeps leaver accounts out of all policies. Details: [docs/ou-design.md](docs/ou-design.md)
 
-## 🔐 Permissions with AGDLP
+## Permissions with AGDLP
 **A**ccounts → **G**lobal groups → **D**omain **L**ocal groups → **P**ermissions
 
 | Share | DL group (Read) | DL group (Modify) | Members (global groups) |
@@ -44,7 +47,7 @@ Why: GPOs are linked to OUs, so **users and computers are separated** (user sett
 
 A new sales employee only needs to be added to `GG_Sales`, and all their access follows automatically. Details: [docs/permissions-agdlp.md](docs/permissions-agdlp.md)
 
-## 📜 Group Policy catalogue
+## Group Policy catalogue
 | # | GPO | Linked to | What it does |
 |---|---|---|---|
 | 1 | `C_Security_Baseline` | Computers | Firewall on, SMBv1 off, LLMNR off, show logon banner |
@@ -58,7 +61,7 @@ A new sales employee only needs to be added to `GG_Sales`, and all their access 
 
 Prefix `C_` = computer settings only, `U_` = user settings only (the unused half is disabled for faster processing). Settings and screenshots: [docs/gpo-catalog.md](docs/gpo-catalog.md)
 
-## ⚙️ Build it
+## Build it
 ```powershell
 # On DC01 as Domain Admin. Preview first, then run for real
 .\scripts\Build-ADStructure.ps1 -WhatIf
@@ -67,7 +70,7 @@ Prefix `C_` = computer settings only, `U_` = user settings only (the unused half
 ```
 Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad-automation).
 
-## ✅ Proof
+## Lab evidence
 - [ ] ADUC showing the OU tree → `screenshots/ou-tree.png`
 - [ ] Group membership chain (`GG_Sales` member of `DL_FS_Sales_M`) → `screenshots/agdlp-membership.png`
 - [ ] NTFS Advanced Security on `D:\Shares\Sales` → `screenshots/ntfs-sales.png`
@@ -75,15 +78,16 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 - [ ] `gpresult /r` on CL01 as a sales user → `screenshots/gpresult.png`
 - [ ] Access test: sales user **denied** on `\\DC01\Accounting` → `screenshots/access-denied.png`
 
-## 🧪 Troubleshooting notes
+## Troubleshooting notes
 | Symptom | Check |
 |---|---|
 | GPO not applied | `gpupdate /force`, `gpresult /h report.html`; is the object in the linked OU? Security filtering? |
 | Drive mapping missing | User in the right `GG_` group? Logged off/on after the change (group tokens are only refreshed at logon) |
 | "Access denied" on share | Effective Access tab in NTFS; share permission vs. NTFS permission (the most restrictive one wins) |
 
-## 🧰 Skills shown
+## Skills shown
 Active Directory · OU design · AGDLP · NTFS & share permissions · Group Policy (GPMC, GPP, item-level targeting) · PowerShell (ActiveDirectory, GroupPolicy, SmbShare modules)
 
 ---
-← [01 Homelab](https://github.com/BigDougCed/01-homelab-build) · [Portfolio](https://github.com/BigDougCed) · [03 PowerShell automation](https://github.com/BigDougCed/03-powershell-ad-automation) →
+
+<p align="center"><sub><a href="https://github.com/BigDougCed/01-homelab-build">01 Homelab</a> &nbsp;·&nbsp; <a href="https://github.com/BigDougCed">Portfolio</a> &nbsp;·&nbsp; <a href="https://github.com/BigDougCed/03-powershell-ad-automation">03 PowerShell automation</a></sub></p>
