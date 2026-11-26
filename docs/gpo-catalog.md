@@ -1,0 +1,68 @@
+# GPO catalogue: settings in detail
+
+The empty GPOs are created and linked by [`New-LabGPOs.ps1`](../scripts/New-LabGPOs.ps1). The registry-based settings marked ⚙️ are also set by the script; the others are configured in the Group Policy Management Editor (paths below).
+
+## 1. `C_Security_Baseline` → `OU=Computers`
+| Setting | Path | Value |
+|---|---|---|
+| Windows Defender Firewall: all profiles on | Computer › Policies › Windows Settings › Security Settings › Windows Defender Firewall | On |
+| ⚙️ Turn off multicast name resolution (LLMNR) | Computer › Admin Templates › Network › DNS Client | Enabled |
+| Logon banner title/text | Computer › Policies › Windows Settings › Security Settings › Local Policies › Security Options › *Interactive logon: Message title/text* | "NordLicht IT – authorised use only" |
+| SMBv1 | Removed via `Disable-WindowsOptionalFeature SMB1Protocol` (off by default on Win11) | Off |
+
+## 2. `C_Screen_Lock` → `OU=Computers`
+| Setting | Path | Value |
+|---|---|---|
+| ⚙️ Interactive logon: Machine inactivity limit | Security Options | 600 seconds |
+
+## 3. `C_USB_Storage_Block` → `OU=Workstations`
+| Setting | Path | Value |
+|---|---|---|
+| ⚙️ All Removable Storage classes: Deny all access | Computer › Admin Templates › System › Removable Storage Access | Enabled |
+| Security filtering | *Delegation › Advanced*: `GG_IT_Admins` → **Deny** "Apply group policy" | IT is exempt |
+
+## 4. `U_Drive_Mappings` → `OU=Users`
+User › Preferences › Windows Settings › Drive Maps
+
+| Drive | Path | Item-level targeting |
+|---|---|---|
+| S: | `\\DC01\Sales` | Security group `GG_Sales` **or** `GG_Management` |
+| A: | `\\DC01\Accounting` | `GG_Accounting` or `GG_Management` |
+| W: | `\\DC01\Warehouse` | `GG_Warehouse` or `GG_Sales` |
+| P: | `\\DC01\Public` | none (everyone) |
+
+Action: **Replace**, *Reconnect* on, label = share name.
+
+## 5. `U_Desktop_Wallpaper` → `OU=Users`
+| Setting | Path | Value |
+|---|---|---|
+| Desktop Wallpaper | User › Admin Templates › Desktop › Desktop | `\\DC01\NETLOGON\wallpaper.jpg`, Fill |
+| ⚙️ Edge homepage + Home button | User › Admin Templates › Microsoft Edge › Startup, home page and new tab page (needs Edge ADMX) | `https://intranet.nordlicht.internal` |
+
+## 6. `U_Control_Panel_Restrict` → `OU=Users` (Deny for `GG_IT_Admins`)
+| Setting | Path | Value |
+|---|---|---|
+| ⚙️ Prohibit access to Control Panel and PC settings | User › Admin Templates › Control Panel | Enabled |
+
+## 7. `C_Local_Admins` → `OU=Computers`
+Computer › Policies › Windows Settings › Security Settings › **Restricted Groups** → add `Administrators`, members: `NORDLICHT\GG_IT_Admins`, `Administrator`.
+(Modern alternative: Intune *Account protection* policy or Windows LAPS, see project 05.)
+
+## 8. Default Domain Policy → domain root
+Computer › Policies › Windows Settings › Security Settings › Account Policies
+
+| Setting | Value |
+|---|---|
+| Minimum password length | 12 |
+| Password must meet complexity requirements | Enabled |
+| Maximum password age | 365 days (current NIST/BSI guidance: change on suspicion, not too often) |
+| Account lockout threshold | 5 invalid attempts |
+| Lockout duration / reset counter | 15 minutes |
+
+## Testing a GPO
+```cmd
+gpupdate /force
+gpresult /r /scope:user
+gpresult /h C:\Temp\gpo.html
+```
+GPMC → *Group Policy Results* wizard shows which GPO won when settings conflict.
