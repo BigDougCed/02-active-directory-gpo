@@ -2,6 +2,10 @@
 
 <p align="center"><a href="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Active_Directory-0A4D8C?style=flat-square&logo=microsoft&logoColor=white" alt="Active Directory"> <img src="https://img.shields.io/badge/Group_Policy-0A4D8C?style=flat-square" alt="Group Policy"> <img src="https://img.shields.io/badge/Windows_Server_2022-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows Server 2022"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
 
+> [!IMPORTANT]
+> **Status: in progress.** The design and documentation are prepared, but this project is not built in my lab yet. I'm adding real results and screenshots as I complete each part (target: December 2026).
+> *DE: In Arbeit – Ergebnisse und Screenshots folgen.*
+
 > [!NOTE]
 > **Kurzfassung (DE):** Aufbau einer sauberen AD-Struktur für die fiktive *Northwind Handel GmbH*: OU-Design nach Standort/Abteilung, Berechtigungen nach dem **AGDLP-Prinzip**, Dateifreigaben mit NTFS-Rechten und 8 dokumentierte Gruppenrichtlinien (Kennwortrichtlinie, Laufwerkszuordnung, Bildschirmsperre, USB-Sperre u. a.). Alles per PowerShell reproduzierbar.
 
