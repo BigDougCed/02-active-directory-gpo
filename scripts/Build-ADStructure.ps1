@@ -2,11 +2,11 @@
 #Requires -Modules ActiveDirectory
 <#
 .SYNOPSIS
-    Creates the NordLicht OU tree, AGDLP groups and file shares with NTFS permissions.
+    Creates the Northwind OU tree, AGDLP groups and file shares with NTFS permissions.
 
 .DESCRIPTION
     Idempotent: existing OUs, groups, folders and shares are left as they are.
-    Run on DC01 as Domain Admin. Use -WhatIf to preview.
+    Run on NW-DC01 as Domain Admin. Use -WhatIf to preview.
 
 .EXAMPLE
     .\Build-ADStructure.ps1 -WhatIf
@@ -23,13 +23,13 @@ Import-Module ActiveDirectory
 $domain   = Get-ADDomain
 $domainDN = $domain.DistinguishedName
 $netbios  = $domain.NetBIOSName
-$rootDN   = "OU=NordLicht,$domainDN"
+$rootDN   = "OU=Northwind,$domainDN"
 
 $departments = 'Management', 'Sales', 'Accounting', 'Warehouse', 'IT'
 
 # --- 1. OUs ------------------------------------------------------------------
 $ous = @(
-    @{ Name = 'NordLicht';       Path = $domainDN }
+    @{ Name = 'Northwind';       Path = $domainDN }
     @{ Name = 'Users';           Path = $rootDN }
     @{ Name = 'Computers';       Path = $rootDN }
     @{ Name = 'Workstations';    Path = "OU=Computers,$rootDN" }
@@ -133,7 +133,7 @@ foreach ($s in $shares) {
 }
 
 # --- 5. New computers/users land in the right OU ---------------------------
-if ($PSCmdlet.ShouldProcess('Default containers', 'Redirect computers/users to NordLicht OUs')) {
+if ($PSCmdlet.ShouldProcess('Default containers', 'Redirect computers/users to Northwind OUs')) {
     & redircmp.exe "OU=Workstations,OU=Computers,$rootDN" | Out-Null
     & redirusr.exe "OU=Users,$rootDN" | Out-Null
 }

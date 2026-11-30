@@ -2,7 +2,7 @@
 
 | Decision | Reason |
 |---|---|
-| One top-level OU `NordLicht` instead of using the default `Users`/`Computers` containers | Default containers are not OUs, so GPOs can't be linked to them. A single root OU also makes delegation easy |
+| One top-level OU `Northwind` instead of using the default `Users`/`Computers` containers | Default containers are not OUs, so GPOs can't be linked to them. A single root OU also makes delegation easy |
 | Users and computers in separate OUs | User GPOs and computer GPOs can be linked independently; avoids loopback processing |
 | Department OUs under `Users` | Department-specific GPOs (e.g. Sales drive mapping) and delegation (a team lead resets passwords for their department) |
 | `Workstations` vs `Laptops` | Laptops get different settings (BitLocker, VPN, power plans) |
@@ -14,8 +14,8 @@
 New computers that are joined without an OU path land in `CN=Computers`. Redirect them so they get policies immediately:
 
 ```powershell
-redircmp "OU=Workstations,OU=Computers,OU=NordLicht,DC=corp,DC=nordlicht,DC=internal"
-redirusr "OU=Users,OU=NordLicht,DC=corp,DC=nordlicht,DC=internal"
+redircmp "OU=Workstations,OU=Computers,OU=Northwind,DC=corp,DC=northwind,DC=internal"
+redirusr "OU=Users,OU=Northwind,DC=corp,DC=northwind,DC=internal"
 ```
 
 ## Delegation example
@@ -29,5 +29,5 @@ ADUC → right-click `Sales` → *Delegate Control* → `GG_Sales_Leads` → *Re
 | Global group | `GG_<Department/Role>` | `GG_Sales` |
 | Domain local group | `DL_<Resource>_<Object>_<R/M/F>` | `DL_FS_Sales_M` |
 | GPO | `C_` / `U_` + purpose | `C_Screen_Lock` |
-| Workstation | `CL` + number | `CL01` |
-| Laptop | `NB` + number | `NB01` |
+| Workstation | `NW-WS-` + 3-digit number | `NW-WS-001` |
+| Laptop | `NW-NB-` + 3-digit number | `NW-NB-001` |

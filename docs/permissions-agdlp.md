@@ -19,7 +19,7 @@ Benefits: a new hire needs one group membership; an audit ("who can open Account
 
 The **most restrictive** of the two applies over the network.
 
-## NTFS layout (`D:\Shares`, or `C:\Shares` if DC01 has only one disk)
+## NTFS layout (`D:\Shares`, or `C:\Shares` if NW-DC01 has only one disk)
 | Folder | Inheritance | ACL |
 |---|---|---|
 | `Sales` | Disabled, explicit ACL | SYSTEM: Full · Administrators: Full · `DL_FS_Sales_M`: Modify · `DL_FS_Sales_R`: Read & Execute |

@@ -2,7 +2,7 @@
 #Requires -Modules GroupPolicy, ActiveDirectory
 <#
 .SYNOPSIS
-    Creates and links the NordLicht GPOs and sets their registry-based settings.
+    Creates and links the Northwind GPOs and sets their registry-based settings.
 
 .DESCRIPTION
     Settings that are not plain registry values (Drive Maps preferences, Restricted Groups,
@@ -15,12 +15,12 @@
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [string]$IntranetUrl = 'https://intranet.nordlicht.internal'
+    [string]$IntranetUrl = 'https://intranet.northwind.internal'
 )
 
 $ErrorActionPreference = 'Stop'
 $domainDN = (Get-ADDomain).DistinguishedName
-$rootDN   = "OU=NordLicht,$domainDN"
+$rootDN   = "OU=Northwind,$domainDN"
 
 $gpos = @(
     @{ Name = 'C_Security_Baseline';      Target = "OU=Computers,$rootDN";                 Half = 'UserSettingsDisabled' }
@@ -56,7 +56,7 @@ foreach ($g in $gpos) {
     $gpo = Get-GPO -Name $g.Name -ErrorAction SilentlyContinue
     if (-not $gpo) {
         if (-not $PSCmdlet.ShouldProcess($g.Name, 'Create GPO')) { continue }
-        $gpo = New-GPO -Name $g.Name -Comment 'NordLicht lab - see docs/gpo-catalog.md'
+        $gpo = New-GPO -Name $g.Name -Comment 'Northwind lab - see docs/gpo-catalog.md'
         Write-Host "[+] GPO $($g.Name)" -ForegroundColor Green
     }
 
@@ -91,4 +91,4 @@ if ($PSCmdlet.ShouldProcess((Get-ADDomain).DNSRoot, 'Set default domain password
 
 Write-Host "`nNext manual steps in GPMC: Drive Maps (U_Drive_Mappings), Restricted Groups (C_Local_Admins)," -ForegroundColor Cyan
 Write-Host 'logon banner + firewall (C_Security_Baseline), Deny "Apply group policy" for GG_IT_Admins on' -ForegroundColor Cyan
-Write-Host 'C_USB_Storage_Block and U_Control_Panel_Restrict. Then run: gpupdate /force on CL01.' -ForegroundColor Cyan
+Write-Host 'C_USB_Storage_Block and U_Control_Panel_Restrict. Then run: gpupdate /force on NW-WS-001.' -ForegroundColor Cyan

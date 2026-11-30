@@ -3,9 +3,9 @@
 <p align="center"><a href="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Active_Directory-0A4D8C?style=flat-square&logo=microsoft&logoColor=white" alt="Active Directory"> <img src="https://img.shields.io/badge/Group_Policy-0A4D8C?style=flat-square" alt="Group Policy"> <img src="https://img.shields.io/badge/Windows_Server_2022-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows Server 2022"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
 
 > [!NOTE]
-> **Kurzfassung (DE):** Aufbau einer sauberen AD-Struktur für die fiktive *NordLicht Handel GmbH*: OU-Design nach Standort/Abteilung, Berechtigungen nach dem **AGDLP-Prinzip**, Dateifreigaben mit NTFS-Rechten und 8 dokumentierte Gruppenrichtlinien (Kennwortrichtlinie, Laufwerkszuordnung, Bildschirmsperre, USB-Sperre u. a.). Alles per PowerShell reproduzierbar.
+> **Kurzfassung (DE):** Aufbau einer sauberen AD-Struktur für die fiktive *Northwind Handel GmbH*: OU-Design nach Standort/Abteilung, Berechtigungen nach dem **AGDLP-Prinzip**, Dateifreigaben mit NTFS-Rechten und 8 dokumentierte Gruppenrichtlinien (Kennwortrichtlinie, Laufwerkszuordnung, Bildschirmsperre, USB-Sperre u. a.). Alles per PowerShell reproduzierbar.
 
-Builds on [01 – Homelab Build](https://github.com/BigDougCed/01-homelab-build) (domain `corp.nordlicht.internal`).
+Builds on [01 – Homelab Build](https://github.com/BigDougCed/01-homelab-build) (domain `corp.northwind.internal`).
 
 ## Goals
 - An OU structure that makes delegation and Group Policy easy
@@ -15,8 +15,8 @@ Builds on [01 – Homelab Build](https://github.com/BigDougCed/01-homelab-build)
 
 ## OU design
 ```
-corp.nordlicht.internal
-└── NordLicht
+corp.northwind.internal
+└── Northwind
     ├── Users
     │   ├── Management
     │   ├── Sales
@@ -40,10 +40,10 @@ Why: GPOs are linked to OUs, so **users and computers are separated** (user sett
 
 | Share | DL group (Read) | DL group (Modify) | Members (global groups) |
 |---|---|---|---|
-| `\\DC01\Sales` | `DL_FS_Sales_R` | `DL_FS_Sales_M` | M: `GG_Sales` · R: `GG_Management` |
-| `\\DC01\Accounting` | `DL_FS_Accounting_R` | `DL_FS_Accounting_M` | M: `GG_Accounting` · R: `GG_Management` |
-| `\\DC01\Warehouse` | `DL_FS_Warehouse_R` | `DL_FS_Warehouse_M` | M: `GG_Warehouse` · R: `GG_Sales` |
-| `\\DC01\Public` | – | `DL_FS_Public_M` | M: `GG_AllStaff` |
+| `\\NW-DC01\Sales` | `DL_FS_Sales_R` | `DL_FS_Sales_M` | M: `GG_Sales` · R: `GG_Management` |
+| `\\NW-DC01\Accounting` | `DL_FS_Accounting_R` | `DL_FS_Accounting_M` | M: `GG_Accounting` · R: `GG_Management` |
+| `\\NW-DC01\Warehouse` | `DL_FS_Warehouse_R` | `DL_FS_Warehouse_M` | M: `GG_Warehouse` · R: `GG_Sales` |
+| `\\NW-DC01\Public` | – | `DL_FS_Public_M` | M: `GG_AllStaff` |
 
 A new sales employee only needs to be added to `GG_Sales`, and all their access follows automatically. Details: [docs/permissions-agdlp.md](docs/permissions-agdlp.md)
 
@@ -63,7 +63,7 @@ Prefix `C_` = computer settings only, `U_` = user settings only (the unused half
 
 ## Build it
 ```powershell
-# On DC01 as Domain Admin. Preview first, then run for real
+# On NW-DC01 as Domain Admin. Preview first, then run for real
 .\scripts\Build-ADStructure.ps1 -WhatIf
 .\scripts\Build-ADStructure.ps1
 .\scripts\New-LabGPOs.ps1
@@ -75,8 +75,8 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 - [ ] Group membership chain (`GG_Sales` member of `DL_FS_Sales_M`) → `screenshots/agdlp-membership.png`
 - [ ] NTFS Advanced Security on `D:\Shares\Sales` → `screenshots/ntfs-sales.png`
 - [ ] GPMC with all GPOs linked → `screenshots/gpmc.png`
-- [ ] `gpresult /r` on CL01 as a sales user → `screenshots/gpresult.png`
-- [ ] Access test: sales user **denied** on `\\DC01\Accounting` → `screenshots/access-denied.png`
+- [ ] `gpresult /r` on NW-WS-001 as a sales user → `screenshots/gpresult.png`
+- [ ] Access test: sales user **denied** on `\\NW-DC01\Accounting` → `screenshots/access-denied.png`
 
 ## Troubleshooting notes
 | Symptom | Check |

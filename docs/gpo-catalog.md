@@ -7,7 +7,7 @@ The empty GPOs are created and linked by [`New-LabGPOs.ps1`](../scripts/New-LabG
 |---|---|---|
 | Windows Defender Firewall: all profiles on | Computer › Policies › Windows Settings › Security Settings › Windows Defender Firewall | On |
 | ⚙️ Turn off multicast name resolution (LLMNR) | Computer › Admin Templates › Network › DNS Client | Enabled |
-| Logon banner title/text | Computer › Policies › Windows Settings › Security Settings › Local Policies › Security Options › *Interactive logon: Message title/text* | "NordLicht IT – authorised use only" |
+| Logon banner title/text | Computer › Policies › Windows Settings › Security Settings › Local Policies › Security Options › *Interactive logon: Message title/text* | "Northwind IT – authorised use only" |
 | SMBv1 | Removed via `Disable-WindowsOptionalFeature SMB1Protocol` (off by default on Win11) | Off |
 
 ## 2. `C_Screen_Lock` → `OU=Computers`
@@ -26,18 +26,18 @@ User › Preferences › Windows Settings › Drive Maps
 
 | Drive | Path | Item-level targeting |
 |---|---|---|
-| S: | `\\DC01\Sales` | Security group `GG_Sales` **or** `GG_Management` |
-| A: | `\\DC01\Accounting` | `GG_Accounting` or `GG_Management` |
-| W: | `\\DC01\Warehouse` | `GG_Warehouse` or `GG_Sales` |
-| P: | `\\DC01\Public` | none (everyone) |
+| S: | `\\NW-DC01\Sales` | Security group `GG_Sales` **or** `GG_Management` |
+| A: | `\\NW-DC01\Accounting` | `GG_Accounting` or `GG_Management` |
+| W: | `\\NW-DC01\Warehouse` | `GG_Warehouse` or `GG_Sales` |
+| P: | `\\NW-DC01\Public` | none (everyone) |
 
 Action: **Replace**, *Reconnect* on, label = share name.
 
 ## 5. `U_Desktop_Wallpaper` → `OU=Users`
 | Setting | Path | Value |
 |---|---|---|
-| Desktop Wallpaper | User › Admin Templates › Desktop › Desktop | `\\DC01\NETLOGON\wallpaper.jpg`, Fill |
-| ⚙️ Edge homepage + Home button | User › Admin Templates › Microsoft Edge › Startup, home page and new tab page (needs Edge ADMX) | `https://intranet.nordlicht.internal` |
+| Desktop Wallpaper | User › Admin Templates › Desktop › Desktop | `\\NW-DC01\NETLOGON\wallpaper.jpg`, Fill |
+| ⚙️ Edge homepage + Home button | User › Admin Templates › Microsoft Edge › Startup, home page and new tab page (needs Edge ADMX) | `https://intranet.northwind.internal` |
 
 ## 6. `U_Control_Panel_Restrict` → `OU=Users` (Deny for `GG_IT_Admins`)
 | Setting | Path | Value |
@@ -45,7 +45,7 @@ Action: **Replace**, *Reconnect* on, label = share name.
 | ⚙️ Prohibit access to Control Panel and PC settings | User › Admin Templates › Control Panel | Enabled |
 
 ## 7. `C_Local_Admins` → `OU=Computers`
-Computer › Policies › Windows Settings › Security Settings › **Restricted Groups** → add `Administrators`, members: `NORDLICHT\GG_IT_Admins`, `Administrator`.
+Computer › Policies › Windows Settings › Security Settings › **Restricted Groups** → add `Administrators`, members: `NORTHWIND\GG_IT_Admins`, `Administrator`.
 (Modern alternative: Intune *Account protection* policy or Windows LAPS, see project 05.)
 
 ## 8. Default Domain Policy → domain root
