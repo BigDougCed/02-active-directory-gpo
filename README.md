@@ -75,12 +75,13 @@ Prefix `C_` = computer settings only, `U_` = user settings only (the unused half
 Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad-automation).
 
 ## Lab evidence
-- [ ] ADUC showing the OU tree → `screenshots/ou-tree.png`
-- [ ] Group membership chain (`GG_Sales` member of `DL_FS_Sales_M`) → `screenshots/agdlp-membership.png`
-- [ ] NTFS Advanced Security on `D:\Shares\Sales` → `screenshots/ntfs-sales.png`
+- [x] ADUC: OU tree with the Sales OU (Anna Schmidt, Jürgen Müller) → [screenshot](screenshots/ou-tree.png)
+- [x] 9 users from the ticket project, each in their department OU with title → [screenshot](screenshots/ad-users.png)
+- [x] AGDLP chain: anna.schmidt → `GG_Sales` → `DL_FS_Sales_M` → [screenshot](screenshots/agdlp-membership.png)
+- [x] NTFS on `C:\Shares\Sales`: inheritance off, only SYSTEM, Administrators, `DL_FS_Sales_M` (Modify), `DL_FS_Sales_R` (Read & execute) → [screenshot](screenshots/ntfs-sales.png)
 - [ ] GPMC with all GPOs linked → `screenshots/gpmc.png`
 - [ ] `gpresult /r` on NW-WS-001 as a sales user → `screenshots/gpresult.png`
-- [ ] Access test: sales user **denied** on `\\NW-DC01\Accounting` → `screenshots/access-denied.png`
+- [x] Access test on NW-WS-001: anna.schmidt is **denied** on `\\NW-DC01\Accounting` → [screenshot](screenshots/access-denied.png)
 
 ## Troubleshooting notes
 | Symptom | Check |
