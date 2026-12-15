@@ -79,7 +79,7 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 - [x] 9 users from the ticket project, each in their department OU with title → [screenshot](screenshots/ad-users.png)
 - [x] AGDLP chain: anna.schmidt → `GG_Sales` → `DL_FS_Sales_M` → [screenshot](screenshots/agdlp-membership.png)
 - [x] NTFS on `C:\Shares\Sales`: inheritance off, only SYSTEM, Administrators, `DL_FS_Sales_M` (Modify), `DL_FS_Sales_R` (Read & execute) → [screenshot](screenshots/ntfs-sales.png)
-- [ ] GPMC with all GPOs linked → `screenshots/gpmc.png`
+- [x] GPMC: computer GPOs linked to `Computers`, user GPOs linked to `Users` (`C_USB_Storage_Block` sits on `Workstations`) → [screenshot](screenshots/gpmc.png)
 - [x] `gpresult /r /scope:user` on NW-WS-001 as anna.schmidt: U_Drive_Mappings, U_Desktop_Wallpaper, U_Control_Panel_Restrict applied from NW-DC01 → [screenshot](screenshots/gpresult.png); her token contains `GG_Sales` **and** the DL groups `DL_FS_Sales_M`, `DL_FS_Warehouse_R`, `DL_FS_Public_M` → [screenshot](screenshots/gpresult-groups.png)
 - [x] Drive mappings (Group Policy Preferences, S: with item-level targeting on `GG_Sales` or `GG_Management`, P: for everyone) → [GPP editor](screenshots/drive-maps.png) · [Anna sees S: and P:](screenshots/drive-mapping-anna.png)
 - [x] Control Panel blocked for Anna by `U_Control_Panel_Restrict` → [screenshot](screenshots/control-panel-blocked.png)
