@@ -27,7 +27,9 @@ The **most restrictive** of the two applies over the network.
 | `Warehouse` | Disabled | SYSTEM · Administrators · `DL_FS_Warehouse_M`: Modify · `DL_FS_Warehouse_R`: Read & Execute |
 | `Public` | Disabled | SYSTEM · Administrators · `DL_FS_Public_M`: Modify |
 
-**Access-based enumeration (ABE)** is enabled, so users only see the shares they can open.
+**Access-based enumeration (ABE)** is enabled on every share. ABE hides the files and folders *inside* a share that a user can't open. It does **not** hide the share names in the `\\NW-DC01` list: in the lab test, Anna saw all four shares (plus the DC's own SYSVOL and NETLOGON), and opening `Accounting` gave *Access denied*. That is the security boundary that matters.
+
+To also hide departments from each other in Explorer, use one share (e.g. `\\NW-DC01\Data`) with ABE and the department folders as subfolders, or hide shares with a `$` at the end of the name.
 
 ## Verify
 ```powershell
