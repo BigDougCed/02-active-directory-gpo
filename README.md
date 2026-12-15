@@ -80,7 +80,9 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 - [x] AGDLP chain: anna.schmidt → `GG_Sales` → `DL_FS_Sales_M` → [screenshot](screenshots/agdlp-membership.png)
 - [x] NTFS on `C:\Shares\Sales`: inheritance off, only SYSTEM, Administrators, `DL_FS_Sales_M` (Modify), `DL_FS_Sales_R` (Read & execute) → [screenshot](screenshots/ntfs-sales.png)
 - [ ] GPMC with all GPOs linked → `screenshots/gpmc.png`
-- [ ] `gpresult /r` on NW-WS-001 as a sales user → `screenshots/gpresult.png`
+- [x] `gpresult /r /scope:user` on NW-WS-001 as anna.schmidt: U_Drive_Mappings, U_Desktop_Wallpaper, U_Control_Panel_Restrict applied from NW-DC01 → [screenshot](screenshots/gpresult.png); her token contains `GG_Sales` **and** the DL groups `DL_FS_Sales_M`, `DL_FS_Warehouse_R`, `DL_FS_Public_M` → [screenshot](screenshots/gpresult-groups.png)
+- [x] Drive mappings (Group Policy Preferences, S: with item-level targeting on `GG_Sales` or `GG_Management`, P: for everyone) → [GPP editor](screenshots/drive-maps.png) · [Anna sees S: and P:](screenshots/drive-mapping-anna.png)
+- [x] Control Panel blocked for Anna by `U_Control_Panel_Restrict` → [screenshot](screenshots/control-panel-blocked.png)
 - [x] Access test on NW-WS-001: anna.schmidt is **denied** on `\\NW-DC01\Accounting` → [screenshot](screenshots/access-denied.png)
 
 ## Troubleshooting notes
@@ -88,6 +90,7 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 |---|---|
 | GPO not applied | `gpupdate /force`, `gpresult /h report.html`; is the object in the linked OU? Security filtering? |
 | Drive mapping missing | User in the right `GG_` group? Logged off/on after the change (group tokens are only refreshed at logon) |
+| Standard user can't log in to a Hyper-V VM: *"you need the right to sign in through Remote Desktop Services"* ([screenshot](screenshots/login-error-anna.png)) | Hyper-V **Enhanced Session** logs in over RDP, and only admins / *Remote Desktop Users* may do that. Switch the VM window to the basic console (*View → Enhanced Session* off). Correct security behaviour, not an AD problem |
 | "Access denied" on share | Effective Access tab in NTFS; share permission vs. NTFS permission (the most restrictive one wins) |
 
 ## Skills shown
