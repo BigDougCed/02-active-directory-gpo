@@ -19,7 +19,9 @@ The empty GPOs are created and linked by [`New-LabGPOs.ps1`](../scripts/New-LabG
 | Setting | Path | Value |
 |---|---|---|
 | ⚙️ All Removable Storage classes: Deny all access | Computer › Admin Templates › System › Removable Storage Access | Enabled |
-| Security filtering | *Delegation › Advanced*: `GG_IT_Admins` → **Deny** "Apply group policy" | IT is exempt |
+| Exemption for IT | Move IT's own PCs to a separate OU (e.g. `Computers\IT`) that this GPO is not linked to, or Deny "Apply group policy" for a **computer** group (e.g. `GG_IT_Workstations`) | IT PCs may use USB sticks |
+
+> **Design note (found while building the lab):** this is a *computer* policy, so security filtering is checked against the **computer account**, not the logged-on user. A Deny for the user group `GG_IT_Admins` would have no effect here. User groups only work for filtering *user* policies such as `U_Control_Panel_Restrict`.
 
 ## 4. `U_Drive_Mappings` → `OU=Users`
 User › Preferences › Windows Settings › Drive Maps
