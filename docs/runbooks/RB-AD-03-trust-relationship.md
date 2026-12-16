@@ -1,6 +1,6 @@
 # RB-AD-03: "The trust relationship between this workstation and the primary domain failed"
 
-**Audience:** 2nd-level service desk · **Time:** 10–15 min
+**Audience:** 2nd-level service desk · **Tested in the lab:** 2026-12-16 · **Time:** 10–15 min
 
 ## When to use
 Domain users can't sign in to one PC and see the message above. Typical causes:
@@ -40,4 +40,13 @@ whoami
 - Never "Reset account" on a computer object unless you plan to rejoin it
 
 ## Lab reproduction
-Planned on NW-WS-001: ADUC → `Workstations` → right-click NW-WS-001 → *Reset Account* → sign-in fails with the trust message → repair with step 3.
+✅ **Tested 2026-12-16** on NW-WS-001.
+
+| Step | What I did | Result |
+|---|---|---|
+| Prepare | Set a new password for the local admin `labadmin` **while the trust still worked**. The domain password policy (12+ characters, complexity) also applies to local accounts on domain members, so the first attempt was rejected | Way back in confirmed with `.\labadmin` |
+| Break | NW-DC01: ADUC → `Workstations` → NW-WS-001 → *Reset Account*; restart NW-WS-001 | Domain sign-in refused: *"The trust relationship between this workstation and the primary domain failed."* → [screenshot](../../screenshots/trust-error.png) |
+| Repair | Signed in as `.\labadmin`: `Test-ComputerSecureChannel` → **False** (*secure channel … is broken*), `-Repair -Credential NORTHWIND\Administrator` → **True**, test again → **True** (*in good condition*) → [screenshot](../../screenshots/trust-repair.png) | |
+| Verify | Signed in as `NORTHWIND\Administrator` | Works: no rejoin, no restart needed |
+
+**Lesson:** check that you know a local admin password **before** you need it. In a company, Windows LAPS stores a unique local admin password per PC in AD or Entra ID.
