@@ -3,8 +3,8 @@
 <p align="center"><a href="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Active_Directory-0A4D8C?style=flat-square&logo=microsoft&logoColor=white" alt="Active Directory"> <img src="https://img.shields.io/badge/Group_Policy-0A4D8C?style=flat-square" alt="Group Policy"> <img src="https://img.shields.io/badge/Windows_Server_2022-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows Server 2022"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
 
 > [!IMPORTANT]
-> **Status: in progress.** The design and documentation are prepared, but this project is not built in my lab yet. I'm adding real results and screenshots as I complete each part (target: December 2026).
-> *DE: In Arbeit – Ergebnisse und Screenshots folgen.*
+> **Status: built and tested in my lab (15–16 Dec 2026).** OUs, users, AGDLP groups, shares, delegation, the password policy and GPOs 2, 4 (S: and P:), 5 (Edge part) and 6 are live and tested; three runbooks are tested against real faults. Still open: logon banner and firewall in GPO 1, drive mappings A: and W:, the wallpaper, Restricted Groups (GPO 7) and the IT exemption for GPO 3.
+> *DE: Im Lab aufgebaut und getestet; einzelne GPO-Einstellungen folgen.*
 
 > [!NOTE]
 > **Kurzfassung (DE):** Aufbau einer sauberen AD-Struktur für die fiktive *Northwind Handel GmbH*: OU-Design nach Standort/Abteilung, Berechtigungen nach dem **AGDLP-Prinzip**, Dateifreigaben mit NTFS-Rechten und 8 dokumentierte Gruppenrichtlinien (Kennwortrichtlinie, Laufwerkszuordnung, Bildschirmsperre, USB-Sperre u. a.). Alles per PowerShell reproduzierbar.
@@ -56,7 +56,7 @@ A new sales employee only needs to be added to `GG_Sales`, and all their access 
 |---|---|---|---|
 | 1 | `C_Security_Baseline` | Computers | Firewall on, SMBv1 off, LLMNR off, show logon banner |
 | 2 | `C_Screen_Lock` | Computers | Lock screen after 10 min inactivity |
-| 3 | `C_USB_Storage_Block` | Computers/Workstations | Block removable storage (IT exempt via security filtering) |
+| 3 | `C_USB_Storage_Block` | Computers/Workstations | Block removable storage (IT PCs exempt via a separate OU or computer group) |
 | 4 | `U_Drive_Mappings` | Users | S: Sales, A: Accounting, W: Warehouse, P: Public, via item-level targeting on group |
 | 5 | `U_Desktop_Wallpaper` | Users | Company wallpaper + intranet homepage in Edge |
 | 6 | `U_Control_Panel_Restrict` | Users (not IT) | Block Control Panel and PC settings for standard users (IT exempt) |
