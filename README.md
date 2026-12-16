@@ -87,6 +87,12 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 - [x] Delegation: `GG_Sales_Leads` may reset passwords in the Sales OU only. Tested with Anna's credentials: reset of juergen.mueller (Sales) works, sabine.weiss (Accounting) → **Access is denied** → [screenshot](screenshots/delegation-test.png)
 - [x] Security filtering: `GG_IT_Admins` → **Deny** "Apply group policy" on the user policy `U_Control_Panel_Restrict`, so IT keeps the Control Panel → [screenshot](screenshots/gpo-deny-it.png)
 
+## Runbooks
+Step-by-step guides for the service desk, written from the lab tests:
+- [RB-AD-01: Account keeps getting locked out](docs/runbooks/RB-AD-01-account-lockout.md): verify, unlock, find the source with event 4740, remove the stale password (tested with [INC-1001](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad/blob/main/tickets/INC-1001-account-locked.md))
+- [RB-AD-02: A Group Policy doesn't apply](docs/runbooks/RB-AD-02-gpo-not-applying.md): OU, groups, `whoami /groups`, `gpresult`, sign-out vs. `gpupdate` (tested with [INC-1005](https://github.com/BigDougCed/06-helpdesk-ticketing-zammad/blob/main/tickets/INC-1005-drive-mapping.md))
+- [RB-AD-03: Trust relationship failed](docs/runbooks/RB-AD-03-trust-relationship.md): local sign-in, `Test-ComputerSecureChannel -Repair`, rejoin only as a last resort
+
 ## Troubleshooting notes
 | Symptom | Check |
 |---|---|
