@@ -84,6 +84,8 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 - [x] Drive mappings (Group Policy Preferences, S: with item-level targeting on `GG_Sales` or `GG_Management`, P: for everyone) → [GPP editor](screenshots/drive-maps.png) · [Anna sees S: and P:](screenshots/drive-mapping-anna.png)
 - [x] Control Panel blocked for Anna by `U_Control_Panel_Restrict` → [screenshot](screenshots/control-panel-blocked.png)
 - [x] Access test on NW-WS-001: anna.schmidt is **denied** on `\\NW-DC01\Accounting` → [screenshot](screenshots/access-denied.png)
+- [x] Delegation: `GG_Sales_Leads` may reset passwords in the Sales OU only. Tested with Anna's credentials: reset of juergen.mueller (Sales) works, sabine.weiss (Accounting) → **Access is denied** → [screenshot](screenshots/delegation-test.png)
+- [x] Security filtering: `GG_IT_Admins` → **Deny** "Apply group policy" on the user policy `U_Control_Panel_Restrict`, so IT keeps the Control Panel → [screenshot](screenshots/gpo-deny-it.png)
 
 ## Troubleshooting notes
 | Symptom | Check |
