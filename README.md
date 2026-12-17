@@ -3,7 +3,7 @@
 <p align="center"><a href="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Active_Directory-0A4D8C?style=flat-square&logo=microsoft&logoColor=white" alt="Active Directory"> <img src="https://img.shields.io/badge/Group_Policy-0A4D8C?style=flat-square" alt="Group Policy"> <img src="https://img.shields.io/badge/Windows_Server_2022-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows Server 2022"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
 
 > [!IMPORTANT]
-> **Status: built and tested in my lab (15–16 Dec 2026).** OUs, users, AGDLP groups, shares, delegation and the password policy are live and tested. All 8 GPOs exist and are linked; drive mappings S: and P: (GPO 4) and the Control Panel block (GPO 6) are tested on a client. Three runbooks are tested against real faults. Still open: logon banner and firewall in GPO 1, drive mappings A: and W:, the wallpaper, Restricted Groups (GPO 7) and the IT exemption for GPO 3.
+> **Status: built and tested in my lab (15–16 Dec 2026).** OUs, users, AGDLP groups, shares, delegation and the password policy are live and tested. All 8 GPOs exist and are linked; drive mappings S: and P: (GPO 4) and the Control Panel block (GPO 6) are tested on a client. Three runbooks are tested against real faults. Still open: firewall settings in GPO 1, drive mappings A: and W:, the wallpaper, Restricted Groups (GPO 7) and the IT exemption for GPO 3.
 > *DE: Im Lab aufgebaut und getestet; einzelne GPO-Einstellungen folgen.*
 
 > [!NOTE]
@@ -86,6 +86,7 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 - [x] Access test on NW-WS-001: anna.schmidt is **denied** on `\\NW-DC01\Accounting` → [screenshot](screenshots/access-denied.png)
 - [x] Delegation: `GG_Sales_Leads` may reset passwords in the Sales OU only. Tested with Anna's credentials: reset of juergen.mueller (Sales) works, sabine.weiss (Accounting) → **Access is denied** → [screenshot](screenshots/delegation-test.png)
 - [x] Security filtering: `GG_IT_Admins` → **Deny** "Apply group policy" on the user policy `U_Control_Panel_Restrict`, so IT keeps the Control Panel → [screenshot](screenshots/gpo-deny-it.png)
+- [x] Logon banner from `C_Security_Baseline` (*Interactive logon: Message title/text*) shown on NW-WS-001 before sign-in → [screenshot](screenshots/logon-banner.png)
 
 ## Runbooks
 Step-by-step guides for the service desk, written from the lab tests:
