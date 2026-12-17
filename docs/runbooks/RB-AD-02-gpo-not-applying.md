@@ -46,5 +46,6 @@ Then sign out and in. Windows 11 often signs in before all policies are processe
 Computer policies (e.g. `C_USB_Storage_Block`) are filtered by the **computer account**. A Deny for a *user* group has no effect there. Exempt IT PCs with a separate OU or a computer group instead.
 
 ## Lab notes
+- A new drive mapping (W:) didn't appear for a Sales user: the item-level targeting was wrong. Check *Common → Targeting* first: several groups must be joined with **OR**; with AND the user must be in all of them.
 - Standard users couldn't sign in to the Hyper-V VM in *Enhanced Session* (that uses RDP). Switch to the basic console: not a GPO problem.
 - If the DC is off, clients time out on every DNS lookup. Start the DC first.
