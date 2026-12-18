@@ -3,7 +3,7 @@
 <p align="center"><a href="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml"><img src="https://github.com/BigDougCed/02-active-directory-gpo/actions/workflows/ci.yml/badge.svg" alt="CI"></a> <img src="https://img.shields.io/badge/Active_Directory-0A4D8C?style=flat-square&logo=microsoft&logoColor=white" alt="Active Directory"> <img src="https://img.shields.io/badge/Group_Policy-0A4D8C?style=flat-square" alt="Group Policy"> <img src="https://img.shields.io/badge/Windows_Server_2022-0078D4?style=flat-square&logo=windows&logoColor=white" alt="Windows Server 2022"> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white" alt="PowerShell"></p>
 
 > [!IMPORTANT]
-> **Status: built and tested in my lab (15–16 Dec 2026).** OUs, users, AGDLP groups, shares, delegation and the password policy are live and tested. All 8 GPOs exist and are linked; all four drive mappings (GPO 4), the Control Panel block (GPO 6) and the logon banner (GPO 1) are tested on a client. Three runbooks are tested against real faults. Still open: firewall settings in GPO 1, the wallpaper, Restricted Groups (GPO 7) and the IT exemption for GPO 3.
+> **Status: built and tested in my lab (15–16 Dec 2026).** OUs, users, AGDLP groups, shares, delegation and the password policy are live and tested. All 8 GPOs exist and are linked; all four drive mappings (GPO 4), the Control Panel block (GPO 6) and the logon banner (GPO 1) are tested on a client. Three runbooks are tested against real faults. Local admins (GPO 7) tested 18 Dec. Still open: firewall settings in GPO 1, the wallpaper and the IT exemption for GPO 3.
 > *DE: Im Lab aufgebaut und getestet; einzelne GPO-Einstellungen folgen.*
 
 > [!NOTE]
@@ -60,7 +60,7 @@ A new sales employee only needs to be added to `GG_Sales`, and all their access 
 | 4 | `U_Drive_Mappings` | Users | S: Sales, A: Accounting, W: Warehouse, P: Public, via item-level targeting on group |
 | 5 | `U_Desktop_Wallpaper` | Users | Company wallpaper + intranet homepage in Edge |
 | 6 | `U_Control_Panel_Restrict` | Users (not IT) | Block Control Panel and PC settings for standard users (IT exempt) |
-| 7 | `C_Local_Admins` | Computers | Restricted groups: only `GG_IT_Admins` in local Administrators |
+| 7 | `C_Local_Admins` | Computers | Group Policy Preference (*Update*): adds `GG_IT_Admins` to the local Administrators group, keeps existing members |
 | 8 | Default Domain Policy | Domain | Password: 12+ chars, complexity, lockout after 5 tries for 15 min |
 
 Prefix `C_` = computer settings only, `U_` = user settings only (the unused half is disabled for faster processing). Settings and screenshots: [docs/gpo-catalog.md](docs/gpo-catalog.md)
@@ -88,6 +88,7 @@ Users are created in [project 03](https://github.com/BigDougCed/03-powershell-ad
 - [x] Security filtering: `GG_IT_Admins` → **Deny** "Apply group policy" on the user policy `U_Control_Panel_Restrict`, so IT keeps the Control Panel → [screenshot](screenshots/gpo-deny-it.png)
 - [x] Logon banner from `C_Security_Baseline` (*Interactive logon: Message title/text*) shown on NW-WS-001 before sign-in → [screenshot](screenshots/logon-banner.png)
 - [x] All four drive mappings in `U_Drive_Mappings`: S: Sales, P: Public, A: Accounting (`GG_Accounting` OR `GG_Management`), W: Warehouse (`GG_Warehouse` OR `GG_Sales`) → [GPP editor](screenshots/drive-maps-all.png). Anna (Sales) gets S:, P: and W: (read), but no A: → [screenshot](screenshots/drive-mapping-sales.png). First attempt: W: missing because the targeting was wrong; fixed in the *Targeting* editor
+- [x] Local admins via `C_Local_Admins`: Group Policy Preference *Local Group*, action **Update**, adds `GG_IT_Admins` without deleting members → [GPP](screenshots/local-admins-gpp.png). On NW-WS-001 the Administrators group now holds `NORTHWIND\GG_IT_Admins` next to Domain Admins, the built-in Administrator and the break-glass account `labadmin` → [screenshot](screenshots/local-admins-result.png). Tom Becker (IT) gets `BUILTIN\Administrators` in his token, marked *Group used for deny only* in a normal window: UAC keeps admin rights filtered until he chooses *Run as administrator* → [screenshot](screenshots/local-admins-tom.png)
 
 ## Runbooks
 Step-by-step guides for the service desk, written from the lab tests:

@@ -89,7 +89,7 @@ if ($PSCmdlet.ShouldProcess((Get-ADDomain).DNSRoot, 'Set default domain password
     Write-Host '[+] Default domain password policy updated' -ForegroundColor Green
 }
 
-Write-Host "`nNext manual steps in GPMC: Drive Maps (U_Drive_Mappings), Restricted Groups (C_Local_Admins)," -ForegroundColor Cyan
+Write-Host "`nNext manual steps in GPMC: Drive Maps (U_Drive_Mappings), Local group preference for Administrators (C_Local_Admins)," -ForegroundColor Cyan
 Write-Host 'logon banner + firewall (C_Security_Baseline), Deny "Apply group policy" for GG_IT_Admins on' -ForegroundColor Cyan
 Write-Host 'U_Control_Panel_Restrict (user policy). IT exemption for C_USB_Storage_Block: separate OU or computer group.' -ForegroundColor Cyan
 Write-Host 'Then run: gpupdate /force on NW-WS-001.' -ForegroundColor Cyan

@@ -47,7 +47,18 @@ Action: **Replace**, *Reconnect* on, label = share name.
 | ⚙️ Prohibit access to Control Panel and PC settings | User › Admin Templates › Control Panel | Enabled |
 
 ## 7. `C_Local_Admins` → `OU=Computers`
-Computer › Policies › Windows Settings › Security Settings › **Restricted Groups** → add `Administrators`, members: `NORTHWIND\GG_IT_Admins`, `Administrator`.
+Computer › Preferences › Control Panel Settings › **Local Users and Groups** → New › Local Group:
+
+| Field | Value |
+|---|---|
+| Action | **Update** |
+| Group name | Administrators (built-in) |
+| Delete all member users / groups | **unticked** |
+| Members | Add `NORTHWIND\GG_IT_Admins` (pick it with the … button so the SID is stored) |
+
+**Why not Restricted Groups?** *Restricted Groups* replaces the whole membership: every account not listed is removed, including a local break-glass admin such as `labadmin`. The preference with *Update* only adds. Use Restricted Groups only when you deliberately want to enforce an exact list.
+
+**Tested 2026-12-18:** `Get-LocalGroupMember Administrators` on NW-WS-001 shows `NORTHWIND\GG_IT_Admins` plus the existing members; Tom Becker's token contains `BUILTIN\Administrators` (filtered by UAC until he elevates).
 (Modern alternative: Intune *Account protection* policy or Windows LAPS, see project 05.)
 
 ## 8. Default Domain Policy → domain root
