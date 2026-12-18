@@ -38,7 +38,7 @@ Action: **Replace**, *Reconnect* on, label = share name.
 ## 5. `U_Desktop_Wallpaper` → `OU=Users`
 | Setting | Path | Value |
 |---|---|---|
-| Desktop Wallpaper | User › Admin Templates › Desktop › Desktop | `\\NW-DC01\NETLOGON\wallpaper.jpg`, Fill |
+| Desktop Wallpaper | User › Admin Templates › Desktop › Desktop | `\\corp.northwind.internal\NETLOGON\northwind-wallpaper.jpg`, Fill (image from `scripts/New-NorthwindWallpaper.ps1`) |
 | ⚙️ Edge homepage + Home button | User › Admin Templates › Microsoft Edge › Startup, home page and new tab page (needs Edge ADMX) | `https://intranet.northwind.internal` |
 
 ## 6. `U_Control_Panel_Restrict` → `OU=Users` (Deny for `GG_IT_Admins`)
