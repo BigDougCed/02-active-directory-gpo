@@ -5,9 +5,10 @@ The empty GPOs are created and linked by [`New-LabGPOs.ps1`](../scripts/New-LabG
 ## 1. `C_Security_Baseline` → `OU=Computers`
 | Setting | Path | Value |
 |---|---|---|
-| Windows Defender Firewall: all profiles on | Computer › Policies › Windows Settings › Security Settings › Windows Defender Firewall | On |
+| Windows Defender Firewall: all profiles on | Computer › Policies › Windows Settings › Security Settings › Windows Defender Firewall with Advanced Security › *Properties* (Domain, Private, Public) | On; inbound Block, outbound Allow |
+| Inbound rule *NW - ICMP Echo from LAN (Service Desk)* | same › Inbound Rules › Custom | ICMPv4 Echo Request, remote 10.10.10.0/24, Domain profile, Allow |
 | ⚙️ Turn off multicast name resolution (LLMNR) | Computer › Admin Templates › Network › DNS Client | Enabled |
-| Logon banner title/text | Computer › Policies › Windows Settings › Security Settings › Local Policies › Security Options › *Interactive logon: Message title/text* | "Northwind IT – authorised use only" |
+| Logon banner title/text | Computer › Policies › Windows Settings › Security Settings › Local Policies › Security Options › *Interactive logon: Message title/text* | "Northwind Handel GmbH - IT systems" / "Authorised use only. Access is logged. …" |
 | SMBv1 | Removed via `Disable-WindowsOptionalFeature SMB1Protocol` (off by default on Win11) | Off |
 
 ## 2. `C_Screen_Lock` → `OU=Computers`
